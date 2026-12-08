@@ -63,11 +63,15 @@ img{max-width:100%;display:block}
 .figs div{background:#141418;padding:16px 18px}
 .figs b{display:block;font:800 clamp(30px,3.6vw,40px)/1 "Barlow Condensed",sans-serif}
 .figs span{font-size:14px;color:#b3acac}
-.stage-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;font-size:14px}
-.stage-row span{border:1px solid #3a3a42;border-radius:999px;padding:6px 12px;color:#d9d3d3}
-.stage-row span.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.view-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:22px}
+.seg{display:inline-flex;padding:4px;gap:4px;border:1px solid #3a3a42;border-radius:999px;background:#141418}
+.seg button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:none;color:#d9d3d3;font:700 16px Barlow,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.seg button:hover:not([aria-pressed=true]){background:#22222a;color:#fff}
+.open-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--red)}
+.open-link:hover{color:#ffd6dc}
 .phone{justify-self:center;width:min(100%,330px);display:grid;gap:14px}
-.ph-frame{position:relative;aspect-ratio:9/17.2;background:#000;border-radius:34px;padding:10px;box-shadow:0 0 0 2px #2b2b31,0 30px 60px -20px #000}
+.ph-frame{position:relative;aspect-ratio:720/1280;box-sizing:content-box;background:#000;border-radius:34px;padding:10px;box-shadow:0 0 0 2px #2b2b31,0 30px 60px -20px #000}
 .ph-screen{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#111}
 .ph-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .35s}
 .ph-screen img.on{opacity:1}
@@ -81,7 +85,7 @@ img{max-width:100%;display:block}
 .ph-dots button::after{content:"";position:absolute;left:4px;right:4px;top:20px;height:4px;border-radius:4px;background:#3a3a42}
 .ph-dots button[aria-current=true]::after{background:var(--red)}
 button:focus-visible,a:focus-visible{outline:3px solid #f2b233;outline-offset:2px}
-@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.phone{order:2}.hero .copy{display:contents}.hero .copy>.t{order:1}.hero .copy>.figs-wrap{order:3}}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .copy{display:contents}.hero .copy>.t{order:1}.hero .copy>.view-row{order:2;margin-top:0}.phone{order:3}.hero .copy>.figs-wrap{order:4}}
 </style>
 <header class="band hero" id="top"><div class="in">
   <div class="copy">
@@ -97,10 +101,16 @@ button:focus-visible,a:focus-visible{outline:3px solid #f2b233;outline-offset:2p
         <div><b>20–30 min</b><span>one session, one link, no install</span></div>
         <div><b>80%</b><span>target: students correctly tell real from fabricated urgency in new cases</span></div>
       </div>
-      <div class="stage-row" aria-label="Stage"><span>Research</span><span>A/B test</span><span class="on">Working prototype</span><span>Online launch</span><span>ASD pilot</span><span>School licence</span></div>
+    </div>
+    <div class="view-row">
+      <div class="seg" role="group" aria-label="Show screens from">
+        <button type="button" data-set="ab" aria-pressed="false">A/B test</button>
+        <button type="button" data-set="proto" aria-pressed="true">Prototype</button>
+      </div>
+      <a class="open-link" id="openLink" href="https://paidorange00.github.io/real-or-rushed/play/" target="_blank" rel="noopener">Play the prototype ↗</a>
     </div>
   </div>
-  <div class="phone" aria-label="Prototype screens">
+  <div class="phone" id="phone" aria-label="Prototype screens">
     <div class="ph-frame"><div class="ph-screen" id="phScreen"></div></div>
     <div class="ph-cap" aria-live="polite"><b id="phTitle"></b><span id="phText"></span></div>
     <div class="ph-ctl"><button type="button" id="phPrev" aria-label="Previous screen">←</button><div class="ph-dots" id="phDots"></div><button type="button" id="phNext" aria-label="Next screen">→</button></div>
@@ -147,7 +157,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #f2b233;outline-offset:2p
 .alt{background:var(--panel)}
 .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .step{display:grid;gap:10px;align-content:start}
-.step .shot{aspect-ratio:9/14;background:#111}
+.step .shot{aspect-ratio:720/1280;background:#111}
 .step .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
 .step b{font-size:16px}
 .step p{font-size:15px;color:var(--mute)}
@@ -377,25 +387,39 @@ td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 
 <script>
 {
-const SCREENS=[
+const SETS={
+ proto:{label:'Prototype screens',link:'https://paidorange00.github.io/real-or-rushed/play/',linkText:'Play the prototype ↗',screens:[
  {img:'img/setup.jpg',t:'1 · Start',d:'Students pick 6 or 10 videos. No sign-up, no install.',alt:'Start screen with a 6 or 10 video choice and the four steps of a session'},
  {img:'img/check.jpg',t:'2 · Check before',d:'Six urgency scenarios: genuine or fabricated, then the reason. Feedback after each one.',alt:'A check question about a ticket sale, answered Genuine with the right reasons marked green'},
  {img:'img/feed-clue.jpg',t:'3 · Scroll the feed',d:'Real Shorts, swiped like TikTok. Before the next video: was it selling something, and what gave it away?',alt:'A video in the feed with the clue question sheet open at the bottom'},
  {img:'img/replay.jpg',t:'4 · Slow red replay',d:'On promotions, the exact clue replays at half speed with a red label.',alt:'A cleaning video replaying slowly with a red clue label at the top'},
- {img:'img/results.jpg',t:'5 · Results',d:'Before vs after, promos spotted and clues correct, ready to export for the teacher. Sample run.',alt:'Results screen showing check before 50%, check after 83% and promos spotted'}];
-const scr=document.getElementById('phScreen'),dots=document.getElementById('phDots');
-scr.innerHTML=SCREENS.map((s,i)=>`<img src="${s.img}" alt="${s.alt}" ${i?'loading="lazy"':''}>`).join('');
-dots.innerHTML=SCREENS.map((s,i)=>`<button type="button" aria-label="Screen ${i+1}: ${s.t.slice(4)}"></button>`).join('');
-let cur=0,timer=null;
+ {img:'img/results.jpg',t:'5 · Results',d:'Before vs after, promos spotted and clues correct, ready to export for the teacher. Sample run.',alt:'Results screen showing check before 50%, check after 83% and right answer plus evidence before and after'}]},
+ ab:{label:'Falcon Shop A/B test screens',link:'https://claude.ai/artifact/RqafYSB8RJM8pUCR48Uws6',linkText:'Open the A/B test ↗',screens:[
+ {img:'img/ab-a-home.jpg',t:'A · Persuasive: home',d:'Flash-sale timer, "prices rise at midnight", a points streak and "once it\'s gone, it\'s gone".',alt:'Persuasive Falcon Shop home page with a flash sale countdown and a limited-run hoodie banner'},
+ {img:'img/ab-b-home.jpg',t:'B · Neutral: home',d:'Same store, same products. Plain prices, real stock and "take your time".',alt:'Neutral Falcon Shop home page: Falcon gear, simply, with same prices all term'},
+ {img:'img/ab-a-product.jpg',t:'A · Persuasive: product',d:'Crossed-out price, "price goes up in 4:49", 22 people viewing and a fake "almost gone" push alert.',alt:'Persuasive hoodie page with a crossed-out price, a price-rise countdown and a viewer counter'},
+ {img:'img/ab-b-product.jpg',t:'B · Neutral: product',d:'"Regular price, unchanged since August." 42 in stock, restock in about 2 weeks.',alt:'Neutral hoodie page showing the regular price and real stock of 42'},
+ {img:'img/ab-a-popup.jpg',t:'A · Persuasive: exit pop-up',d:'A 2-minute "members-only" offer, and a guilt-trip opt-out: "I don\'t really support my team".',alt:'Pop-up saying Wait, Falcon, with a 15% offer that disappears in 1:49'},
+ {img:'img/ab-b-cart.jpg',t:'B · Neutral: buying',d:'The full price up front, no other fees, and "Save for later" next to "Add to cart".',alt:'Neutral product page with the total price explained and Add to cart and Save for later buttons'}]}};
+const scr=document.getElementById('phScreen'),dots=document.getElementById('phDots'),link=document.getElementById('openLink'),phone=document.getElementById('phone');
+let SCREENS=SETS.proto.screens,cur=0,timer=null;
 const show=i=>{cur=(i+SCREENS.length)%SCREENS.length;[...scr.children].forEach((im,k)=>im.classList.toggle('on',k===cur));[...dots.children].forEach((b,k)=>b.setAttribute('aria-current',k===cur));document.getElementById('phTitle').textContent=SCREENS[cur].t;document.getElementById('phText').textContent=SCREENS[cur].d;};
 const stop=()=>{clearInterval(timer);timer=null};
+const play=()=>{stop();if(!matchMedia('(prefers-reduced-motion: reduce)').matches) timer=setInterval(()=>show(cur+1),4200);};
+const load=key=>{const set=SETS[key];SCREENS=set.screens;
+ scr.innerHTML=SCREENS.map((s,i)=>`<img src="${s.img}" alt="${s.alt}" ${i?'loading="lazy"':''}>`).join('');
+ dots.innerHTML=SCREENS.map((s,i)=>`<button type="button" aria-label="Screen ${i+1}: ${s.t.replace(/^\d · /,'')}"></button>`).join('');
+ [...dots.children].forEach((b,k)=>b.onclick=()=>{stop();show(k)});
+ link.href=set.link;link.textContent=set.linkText;phone.setAttribute('aria-label',set.label);
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===key));
+ show(0);play();};
 document.getElementById('phPrev').onclick=()=>{stop();show(cur-1)};
 document.getElementById('phNext').onclick=()=>{stop();show(cur+1)};
-[...dots.children].forEach((b,k)=>b.onclick=()=>{stop();show(k)});
-show(0);
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches) timer=setInterval(()=>show(cur+1),4200);
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>load(b.dataset.set));
+load('proto');
+const P=SETS.proto.screens;
 
-const FLOW=[SCREENS[1],SCREENS[2],{img:'img/feedback.jpg',t:'Feedback',d:'Right or wrong, the real clue and why it counts.',alt:'Feedback card: right, it was a paid promotion for Best Buy'},SCREENS[3],SCREENS[4]];
+const FLOW=[P[1],P[2],{img:'img/feedback.jpg',t:'Feedback',d:'Right or wrong, the real clue and why it counts.',alt:'Feedback card: right, it was a paid promotion for Best Buy'},P[3],P[4]];
 document.getElementById('flow').innerHTML=FLOW.map((s,i)=>`<div class="step"><div class="shot"><img src="${s.img}" alt="${s.alt}" loading="lazy"></div><span class="n">Step ${i+1}</span><b>${s.t.replace(/^\d · /,'')}</b><p>${s.d}</p></div>`).join('');
 
 const QS=[
