@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real or Rushed Venture Model</title>
+<meta name="claude:search" content="Venture model for Real or Rushed, a TikTok-style training game that teaches high school students to spot paid promotion and fabricated urgency. Investor-facing page with clickable prototype screenshots, a playable two-question demo, a school-licence revenue calculator, channels, impact metrics and a roadmap. Red, black and white, like a pitch one-pager.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE work: an investor one-pager, dense and calm, every claim sourced or marked as a target
+   IDEA the product itself: a phone feed you swipe through, framed by the school's red
+   PICTURE a phone in the hero that steps through the real prototype screens
+   COLOUR ASD red #e5293f leads, black and white grounds, green only for "correct"
+   TYPE Barlow Condensed for titles and figures + Barlow for text, as in the app
+   LAYOUT laptop: title and figures left, phone right; phone: title, phone, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0d);--ink:light-dark(#141212,#f5f3f2);--mute:light-dark(#5d5656,#b3acac);--line:light-dark(#e6e1e0,#2b2b31);--panel:light-dark(#f5f3f2,#17171b);--red:#e5293f;--deep:#0b0b0d;--ok:light-dark(#17784a,#31c178)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,46px);font-weight:800}
+h3{font-size:22px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.lead{font-size:18px;color:var(--mute);max-width:62ch}
+.sec-h{display:grid;gap:10px;margin-bottom:28px}
+.tag{font-size:14px;font-weight:700;color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:8px;align-content:start}
+.card p{color:var(--mute)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:0 max(5vw,16px)}
+.nav .in{display:flex;gap:18px;align-items:center;min-height:56px;overflow-x:auto;white-space:nowrap}
+.nav b{font-family:"Barlow Condensed",sans-serif;font-size:22px;letter-spacing:.01em;margin-right:8px}
+.nav b i{font-style:normal;color:var(--red)}
+.nav b,.nav a{flex:none}
+.nav a{text-decoration:none;font-size:15px;color:#cfc8c8;padding:16px 0}
+.nav a:hover{color:#fff}
+</style>
+<nav class="nav" aria-label="Sections"><div class="in">
+  <b>Real <i>or</i> Rushed</b>
+  <a href="#problem">Problem</a><a href="#product">Product</a><a href="#try">Try it</a><a href="#model">Business model</a><a href="#market">Partners &amp; channels</a><a href="#impact">Impact</a><a href="#roadmap">Roadmap</a>
+</div></nav>
+
+<style>
+.hero{background:var(--deep);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,78px);font-weight:800;text-transform:uppercase}
+.hero h1 span{display:block;color:var(--red)}
+.hero .sub{font-size:19px;color:#d9d3d3;margin:18px 0 26px;max-width:46ch}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#2b2b31;border:1px solid #2b2b31;border-radius:14px;overflow:hidden}
+.figs div{background:#141418;padding:16px 18px}
+.figs b{display:block;font:800 clamp(30px,3.6vw,40px)/1 "Barlow Condensed",sans-serif}
+.figs span{font-size:14px;color:#b3acac}
+.stage-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;font-size:14px}
+.stage-row span{border:1px solid #3a3a42;border-radius:999px;padding:6px 12px;color:#d9d3d3}
+.stage-row span.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.phone{justify-self:center;width:min(100%,330px);display:grid;gap:14px}
+.ph-frame{position:relative;aspect-ratio:9/17.2;background:#000;border-radius:34px;padding:10px;box-shadow:0 0 0 2px #2b2b31,0 30px 60px -20px #000}
+.ph-screen{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#111}
+.ph-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .35s}
+.ph-screen img.on{opacity:1}
+.ph-cap{display:grid;gap:4px;min-height:84px}
+.ph-cap b{font-size:17px}
+.ph-cap span{color:#c9c2c2;font-size:15px}
+.ph-ctl{display:flex;gap:8px;align-items:center}
+.ph-ctl button{min-height:44px;min-width:44px;border-radius:999px;border:1px solid #3a3a42;background:#17171b;color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}
+.ph-dots{display:flex;gap:6px;flex:1;justify-content:center}
+.ph-dots button{min-width:0;width:34px;min-height:44px;border:0;background:none;padding:0;position:relative}
+.ph-dots button::after{content:"";position:absolute;left:4px;right:4px;top:20px;height:4px;border-radius:4px;background:#3a3a42}
+.ph-dots button[aria-current=true]::after{background:var(--red)}
+button:focus-visible,a:focus-visible{outline:3px solid #f2b233;outline-offset:2px}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.phone{order:2}.hero .copy{display:contents}.hero .copy>.t{order:1}.hero .copy>.figs-wrap{order:3}}
+</style>
+<header class="band hero" id="top"><div class="in">
+  <div class="copy">
+    <div class="t">
+      <p class="tag">Venture model · Propeller · Ted (Taehoon) Yoo, American School of Dubai</p>
+      <h1 style="margin-top:12px">Spot the sell <span>before you act</span></h1>
+      <p class="sub">Real or Rushed is a TikTok-style training game. ASD high schoolers scroll real Shorts, call out which ones are paid promotions, see the exact clue replayed slowly in red, and get measured before and after on fabricated urgency.</p>
+    </div>
+    <div class="figs-wrap">
+      <div class="figs">
+        <div><b>10</b><span>real Shorts checked frame by frame: 5 promotions, 5 normal</span></div>
+        <div><b>12</b><span>urgency scenarios for the before and after checks</span></div>
+        <div><b>20–30 min</b><span>one session, one link, no install</span></div>
+        <div><b>80%</b><span>target: students correctly tell real from fabricated urgency in new cases</span></div>
+      </div>
+      <div class="stage-row" aria-label="Stage"><span>Research</span><span>A/B test</span><span class="on">Working prototype</span><span>Online launch</span><span>ASD pilot</span><span>School licence</span></div>
+    </div>
+  </div>
+  <div class="phone" aria-label="Prototype screens">
+    <div class="ph-frame"><div class="ph-screen" id="phScreen"></div></div>
+    <div class="ph-cap" aria-live="polite"><b id="phTitle"></b><span id="phText"></span></div>
+    <div class="ph-ctl"><button type="button" id="phPrev" aria-label="Previous screen">←</button><div class="ph-dots" id="phDots"></div><button type="button" id="phNext" aria-label="Next screen">→</button></div>
+  </div>
+</div></header>
+
+<style>
+.prob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.stat{border-left:4px solid var(--red);padding:4px 0 4px 18px;display:grid;gap:6px}
+.stat b{font:800 clamp(40px,5vw,56px)/1 "Barlow Condensed",sans-serif;color:var(--red)}
+.stat small{color:var(--mute);font-size:14px}
+.pr-list{display:grid;gap:12px;margin-top:22px;padding:0;list-style:none}
+.pr-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.pr-list li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);margin-top:8px}
+.shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#111}
+.shot-cap{font-size:14px;color:var(--mute);margin-top:8px}
+@media(max-width:760px){.prob{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="problem"><div class="in">
+  <div class="sec-h"><p class="tag">The problem</p><h2>Teens are sold to all day, and nobody teaches them to notice</h2>
+  <p class="lead">Research question: how can we empower ASD high school students to recognize and resist fabricated urgency in the viral media they consume daily?</p></div>
+  <div class="prob">
+    <div style="display:grid;gap:22px">
+      <p>Apps compete for attention with scarcity timers, "only 2 left" counters and promotions woven into entertaining videos. They work because they push people to act before they think. AI makes that content cheaper and more convincing every month.</p>
+      <div class="stat"><b>About 4 in 10</b><span>U.S. parents of teens say it is hard to manage how much time their teen spends on the phone.</span><small>Pew Research Center, "How Teens and Parents Approach Screen Time", March 2024</small></div>
+      <p>Limits and screen-time rules don't build judgement. At ASD, digital literacy is mostly taught through presentations, and students told me those lessons don't stick.</p>
+      <div>
+        <h3>What my primary research found</h3>
+        <ul class="pr-list">
+          <li><span><b>Interviews</b> with Tarek Shanshal, Dr. JJ and a parent: worry about distraction, and a lack of memorable digital-literacy programs at ASD.</span></li>
+          <li><span><b>Parents were missing</b> from my secondary research. I added their view and built it into the baseline check.</span></li>
+          <li><span><b>Falcon Shop A/B test:</b> the same school store built twice, one with persuasive tactics and one as a plain tool, to see how design changes behaviour.</span></li>
+        </ul>
+      </div>
+    </div>
+    <figure style="margin:0">
+      <div class="shot"><img src="img/falcon.jpg" alt="Falcon Shop A/B test: a quick-check question about a bakery's 40 cake boxes, with Genuine and Fabricated buttons, under a research bar showing shop time, clicks and adds" width="1100" height="594" loading="lazy"></div>
+      <figcaption class="shot-cap">Falcon Shop A/B test, version A (persuasive). The research bar records clicks, pages and add-to-carts for each participant.</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<style>
+.alt{background:var(--panel)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.step{display:grid;gap:10px;align-content:start}
+.step .shot{aspect-ratio:9/14;background:#111}
+.step .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.step b{font-size:16px}
+.step p{font-size:15px;color:var(--mute)}
+.step .n{font:800 15px "Barlow Condensed",sans-serif;color:var(--red)}
+.vp{margin-top:36px}
+@media(max-width:980px){.flow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}}
+</style>
+<section class="band alt" id="product"><div class="in">
+  <div class="sec-h"><p class="tag">The product</p><h2>One session, five screens, a measurable change</h2>
+  <p class="lead">It feels like scrolling TikTok. Underneath, every swipe is a question, every answer gets feedback, and the before and after checks measure the skill on cases students haven't seen.</p></div>
+  <div class="flow" id="flow"></div>
+  <div class="cards vp">
+    <div class="card"><h3>Engaging</h3><p>Digital literacy usually arrives as a slide deck. This turns it into the format students already spend hours in: a vertical feed.</p></div>
+    <div class="card"><h3>Real</h3><p>The videos are real Shorts students would actually see. Each promotion was checked frame by frame, so the red clue lands on the exact hashtag or product.</p></div>
+    <div class="card"><h3>Reflective</h3><p>A wrong call isn't just marked wrong. The clue replays at half speed in red, so students see how the sell got past them.</p></div>
+  </div>
+</div></section>
+
+<style>
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.q{background:#fff;color:#141212;border-radius:16px;padding:22px;display:grid;gap:14px;border:1px solid var(--line)}
+.q .src{font-size:13px;font-weight:700;color:#5f5858}
+.q .msg{background:#f4f2f1;border-radius:12px;padding:16px 18px;font-size:20px;font-weight:700;line-height:1.3}
+.q .facts{border:2px dashed #b9b0b0;border-radius:12px;padding:12px 16px;display:grid;gap:6px;font-size:15px}
+.gf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gf button,.rs button{font:600 15px Barlow,sans-serif;border-radius:10px;cursor:pointer;color:#111}
+.gf button{min-height:58px;border:2px solid #111;background:#fff;font-weight:700;font-size:16px}
+.gf button[aria-pressed=true]{background:#111;color:#fff}
+.gf .right{box-shadow:0 0 0 3px #1f9d5c}
+.gf .wrong{background:#fdecee;border-color:#d3263b;color:#111}
+.rs{display:grid;gap:8px}
+.rs button{min-height:46px;text-align:left;padding:10px 14px;border:1px solid #cfc6c6;background:#fff}
+.rs .good{border:2px solid #1f9d5c;background:#eaf8f0}
+.rs .bad{border:2px solid #d3263b;background:#fdecee}
+.fb{border-radius:12px;padding:14px 16px;font-size:15.5px}
+.fb.ok{background:#eaf8f0}.fb.no{background:#fdecee}
+.q-ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:46px;padding:0 18px;border-radius:10px;border:0;background:var(--red);color:#fff;font:700 15px Barlow,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border:1px solid var(--line)}
+@media(max-width:760px){.try{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="try"><div class="in try">
+  <div style="display:grid;gap:16px">
+    <p class="tag">Try it</p>
+    <h2>Is this urgency real or rushed?</h2>
+    <p class="lead">These are the two questions every check asks. Pick an answer, then the reason. Students get the same feedback after each question in the check before the feed.</p>
+    <p class="lead" id="tryScore" aria-live="polite"></p>
+  </div>
+  <div class="q" id="quiz"></div>
+</div></section>
+
+<style>
+.bmc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bmc .card ul{margin:0;padding-left:18px;color:var(--mute)}
+.bmc .card li+li{margin-top:4px}
+.bmc .wide{grid-column:span 2}
+.calc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);margin-top:36px;background:var(--deep);color:#fff;border-radius:18px;padding:clamp(20px,3vw,32px)}
+.calc label{display:grid;gap:6px;font-size:15px;color:#d9d3d3}
+.calc output{font:800 22px "Barlow Condensed",sans-serif;color:#fff}
+.calc input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.calc .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.bars{display:grid;gap:12px;align-content:center}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:26px;border-radius:6px;background:var(--red);transition:width .3s}
+.bar i.c{background:#6b6b75}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.net{font:800 clamp(34px,4vw,46px)/1 "Barlow Condensed",sans-serif}
+.note{font-size:13.5px;color:#b3acac}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.bmc{grid-template-columns:repeat(2,minmax(0,1fr))}.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bmc{grid-template-columns:minmax(0,1fr)}.bmc .wide{grid-column:auto}.bar{grid-template-columns:5.5em minmax(0,1fr) 5.5em}}
+</style>
+<section class="band alt" id="model"><div class="in">
+  <div class="sec-h"><p class="tag">Business model</p><h2>Students play free. Schools pay a yearly licence.</h2>
+  <p class="lead">Students are the users, but schools get the most value: an engaging program with before and after data they can show. So the school is the customer.</p></div>
+  <div class="bmc">
+    <div class="card"><h3>Revenue: school licence</h3><p>A yearly licence per school (B2B, recurring). Students play through the school; the school gets class results and new video packs each term.</p></div>
+    <div class="card"><h3>Backup: workshops</h3><p>If licences stall for six months, I run paid demo sessions and seminars at other schools. Each one is also a sales lead for the licence.</p></div>
+    <div class="card"><h3>What I won't sell</h3><p>Ads or sponsorships. A tool that teaches students to spot paid persuasion can't run paid persuasion and keep their trust.</p></div>
+    <div class="card"><h3>Key resources</h3><ul><li>Intellectual: the game, the checked clue data, the scenario bank, the brand</li><li>Financial: low running costs, covered personally at first</li><li>Human: me, plus advisors at ASD</li></ul></div>
+    <div class="card"><h3>Key activities</h3><ul><li>Platform development and UI (70% education, 30% feed)</li><li>Content: new videos, clue checks, scenarios</li><li>Pilot, then beta testing, then data analysis</li><li>Clearing video rights; continuous small releases</li></ul></div>
+    <div class="card"><h3>Must-haves to launch next week</h3><ul><li>An online link (today it runs from my laptop's Terminal)</li><li>A clear answer on using creators' videos outside a localhost test</li><li>Access to ASD students: an advisory slot, the bulletin or a club</li></ul></div>
+  </div>
+
+  <div class="calc" aria-labelledby="calcH">
+    <div style="display:grid;gap:18px;align-content:start">
+      <h3 id="calcH" style="font-size:28px">What a licence model earns</h3>
+      <label for="cSchools"><span class="row">Schools licensed <output id="oSchools"></output></span><input id="cSchools" type="range" min="0" max="25" step="1" value="3"></label>
+      <label for="cPrice"><span class="row">Licence per school per year <output id="oPrice"></output></span><input id="cPrice" type="range" min="100" max="3000" step="50" value="600"></label>
+      <label for="cWork"><span class="row">Paid workshops per year at $150 <output id="oWork"></output></span><input id="cWork" type="range" min="0" max="20" step="1" value="2"></label>
+      <p class="note">The price and workshop fee are my assumptions to drag, not quotes from any school. Running costs come from the table below.</p>
+    </div>
+    <div class="bars">
+      <div class="bar"><span>Revenue</span><span><i id="bRev"></i></span><span id="vRev"></span></div>
+      <div class="bar"><span>Running cost</span><span><i class="c" id="bCost"></i></span><span id="vCost"></span></div>
+      <div style="display:grid;gap:4px;margin-top:8px"><span class="note">Net per year</span><span class="net" id="vNet"></span><span class="note" id="vBreak"></span></div>
+    </div>
+  </div>
+
+  <div style="margin-top:28px" class="scroll">
+    <table>
+      <thead><tr><th>Running cost</th><th>What for</th><th style="text-align:right">Per year</th></tr></thead>
+      <tbody>
+        <tr><td>Claude subscription</td><td>Building and updating the platform (about $20 a month)</td><td class="num">$240</td></tr>
+        <tr><td>Web hosting (e.g. Hostinger)</td><td>The public link. Intro deals from $2.99 a month; renews near $10.99</td><td class="num">$36–132</td></tr>
+        <tr><td>GitHub</td><td>Code and version history</td><td class="num">$0</td></tr>
+        <tr><td>Apple Developer Program</td><td>Only if it becomes an iPhone app</td><td class="num">$99</td></tr>
+        <tr><td>Video rights, marketing, data privacy</td><td>Not priced yet: depends on the legal answer and the pilot</td><td class="num">to set</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<style>
+.chan{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.chan div{padding:18px;display:grid;gap:8px;align-content:start;border-right:1px solid var(--line)}
+.chan div:last-child{border-right:0}
+.chan b{font:800 22px "Barlow Condensed",sans-serif}
+.chan div:nth-child(1){background:var(--red);color:#fff}
+.chan p{font-size:15px;color:var(--mute)}
+.chan div:nth-child(1) p{color:#ffe3e7}
+.pt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:28px}
+@media(max-width:900px){.chan{grid-template-columns:minmax(0,1fr)}.chan div{border-right:0;border-bottom:1px solid var(--line)}.chan div:last-child{border-bottom:0}}
+</style>
+<section class="band" id="market"><div class="in">
+  <div class="sec-h"><p class="tag">Partners and channels</p><h2>Start inside ASD, then spread school to school</h2>
+  <p class="lead">Partners help me build it; channels carry it to students and the schools that pay.</p></div>
+  <div class="chan">
+    <div><b>Awareness</b><p>Live demo in advisory, posters with a QR code, and a score competition that spreads by word of mouth. Organic and creator posts once video rights are clear.</p></div>
+    <div><b>Evaluation</b><p>Students judge it by playing. Schools judge it through a free pilot and its before and after data.</p></div>
+    <div><b>Purchase</b><p>A yearly licence per school, agreed with the counsellor or digital-literacy lead. Workshops as a one-off option.</p></div>
+    <div><b>Delivery</b><p>A web link or QR code, no install, played on student laptops in one 20–30 minute session.</p></div>
+    <div><b>After-sales</b><p>Results exports and a summary for teachers, a support page, new video packs each term, check-in calls, yearly renewal.</p></div>
+  </div>
+  <div class="pt">
+    <div class="card"><h3>ASD counsellors and staff</h3><p>Mr. Copeland, Dr. JJ and the counselling team: a possible home inside the digital-literacy course.</p></div>
+    <div class="card"><h3>Student organizations</h3><p>GIN and AITO for student voices, events and first players.</p></div>
+    <div class="card"><h3>Content creators</h3><p>Later: creator partnerships for video rights and user-generated marketing.</p></div>
+    <div class="card"><h3>Platforms</h3><p>YouTube, TikTok and Instagram for organic reach. Suppliers and outside partners get added as it scales.</p></div>
+  </div>
+</div></section>
+
+<style>
+.moat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.moat .card{border-left:4px solid var(--red)}
+@media(max-width:760px){.moat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt"><div class="in">
+  <div class="sec-h"><p class="tag">Competition and risk</p><h2>The game is easy to copy. The proof isn't.</h2>
+  <p class="lead">Anyone with an AI coding tool could rebuild the app in an afternoon, and I have no patent. So I compete on what takes time and trust, and I'll have marketing ready on launch day.</p></div>
+  <div class="moat">
+    <div class="card"><h3>Evidence</h3><p>Before and after scores from real ASD students. A copy has a game; I'll have proof it works.</p></div>
+    <div class="card"><h3>Checked content</h3><p>Hours of frame-by-frame clue timing and red boxes on real promotions. A copycat starts from zero.</p></div>
+    <div class="card"><h3>School relationships</h3><p>If ASD adopts it first, I'm the default and the case study for the next school.</p></div>
+    <div class="card"><h3>Biggest risk: video rights</h3><p>Creators' videos play from YouTube today. Before a public launch I need a legal answer, licensed clips, or my own recreations.</p></div>
+  </div>
+</div></section>
+
+<style>
+.imp td:first-child{font-weight:700;white-space:nowrap}
+.sdg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;margin-top:32px;border:1px solid var(--line);border-radius:14px;padding:20px}
+.sdg .badge{width:76px;height:76px;border-radius:12px;background:#a21942;color:#fff;display:grid;place-items:center;font:800 38px "Barlow Condensed",sans-serif}
+.sdg ul{margin:8px 0 0;padding-left:18px;color:var(--mute)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;border:0;padding:3px 0;white-space:normal}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600}.sdg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="impact"><div class="in">
+  <div class="sec-h"><p class="tag">Impact</p><h2>Success is a change in judgement, not just clicks</h2>
+  <p class="lead">Targets for the first school year. Outputs count what I deliver; outcomes measure what changes in students.</p></div>
+  <div class="scroll"><table class="stack imp">
+    <thead><tr><th>Type</th><th>Metric</th><th style="text-align:right">Target</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Type">Output</td><td data-l="Metric">Students reached</td><td class="num" data-l="Target">100+</td></tr>
+      <tr><td data-l="Type">Output</td><td data-l="Metric">Schools reached</td><td class="num" data-l="Target">1–3</td></tr>
+      <tr><td data-l="Type">Output</td><td data-l="Metric">Sessions completed</td><td class="num" data-l="Target">300+</td></tr>
+      <tr><td data-l="Type">Output</td><td data-l="Metric">Checked videos and real-life examples</td><td class="num" data-l="Target">30+</td></tr>
+      <tr><td data-l="Type">Output</td><td data-l="Metric">Live demos and workshops</td><td class="num" data-l="Target">2+</td></tr>
+      <tr><td data-l="Type">Output</td><td data-l="Metric">Answers collected for analysis</td><td class="num" data-l="Target">1,000+</td></tr>
+      <tr><td data-l="Type">Outcome</td><td data-l="Metric">Check score: spotting misinformation, persuasive design and fabricated urgency</td><td class="num" data-l="Target">+20% before → after</td></tr>
+      <tr><td data-l="Type">Outcome</td><td data-l="Metric">Correct calls on unfamiliar cases</td><td class="num" data-l="Target">80%+</td></tr>
+      <tr><td data-l="Type">Outcome</td><td data-l="Metric">Retention: same check a month later</td><td class="num" data-l="Target">+30% vs before</td></tr>
+      <tr><td data-l="Type">Outcome</td><td data-l="Metric">Independent judgement: right answer for the right reason</td><td class="num" data-l="Target">visible rise in reasons chosen</td></tr>
+    </tbody>
+  </table></div>
+  <div class="sdg">
+    <div class="badge" aria-hidden="true">8</div>
+    <div><h3>UN SDG 8: Decent work and economic growth</h3>
+    <p style="color:var(--mute)">Critical thinking before acting is a skill employers, founders and whole economies depend on.</p>
+    <ul><li><b>Target 8.3:</b> development-oriented policies that support productive activities, entrepreneurship, creativity and innovation.</li><li><b>Target 8.6:</b> substantially reduce the proportion of youth not in employment, education or training. Digital literacy keeps young people adaptable.</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:r}
+.road div{border-top:4px solid var(--line);padding-top:14px;display:grid;gap:6px;align-content:start}
+.road div.done{border-color:var(--red)}
+.road small{font-weight:700;color:var(--mute);font-size:14px}
+.road p{font-size:15px;color:var(--mute)}
+@media(max-width:900px){.road{grid-template-columns:minmax(0,1fr)}}
+.foot{background:var(--deep);color:#b3acac;font-size:14px}
+.foot ol{padding-left:18px;margin:10px 0 0}
+.foot a{color:#fff}
+</style>
+<section class="band alt" id="roadmap"><div class="in">
+  <div class="sec-h"><p class="tag">Roadmap</p><h2>From laptop prototype to first paying school</h2>
+  <p class="lead">Target months include a buffer of one to two weeks per phase.</p></div>
+  <div class="road">
+    <div class="done"><small>Done · Nov–Dec 2026</small><h3>Prototype</h3><p>Feed, clue replay, before and after checks, Falcon Shop A/B test.</p></div>
+    <div><small>Jan 2027</small><h3>Go online</h3><p>Public link, video-rights answer, privacy basics.</p></div>
+    <div><small>Feb–Mar 2027</small><h3>ASD pilot</h3><p>Free advisory or club sessions, 100+ students, results collected.</p></div>
+    <div><small>Mar–Apr 2027</small><h3>Beta and data</h3><p>Analyse results, add persuasive shopping pages from the A/B test, fix what failed.</p></div>
+    <div><small>May 2027</small><h3>First licence</h3><p>Pitch ASD and one more school with the pilot data.</p></div>
+  </div>
+</div></section>
+
+<footer class="band foot"><div class="in">
+  <p>Screens are from the working prototype. The results screen is a sample run, not study data. Feed screenshots show public YouTube Shorts used for research only.</p>
+  <ol>
+    <li><a href="https://www.pewresearch.org/internet/2024/03/11/how-teens-and-parents-approach-screen-time/">Pew Research Center, How Teens and Parents Approach Screen Time (2024)</a></li>
+    <li><a href="https://sdgs.un.org/goals/goal8">United Nations, Goal 8 targets and indicators</a></li>
+    <li><a href="https://developer.apple.com/programs/">Apple Developer Program, $99 a year</a></li>
+    <li><a href="https://www.websitebuilderexpert.com/web-hosting/hostinger-pricing/">Hostinger pricing 2026 (Website Builder Expert)</a></li>
+  </ol>
+</div></footer>
+
+<script>
+{
+const SCREENS=[
+ {img:'img/setup.jpg',t:'1 · Start',d:'Students pick 6 or 10 videos. No sign-up, no install.',alt:'Start screen with a 6 or 10 video choice and the four steps of a session'},
+ {img:'img/check.jpg',t:'2 · Check before',d:'Six urgency scenarios: genuine or fabricated, then the reason. Feedback after each one.',alt:'A check question about a ticket sale, answered Genuine with the right reasons marked green'},
+ {img:'img/feed-clue.jpg',t:'3 · Scroll the feed',d:'Real Shorts, swiped like TikTok. Before the next video: was it selling something, and what gave it away?',alt:'A video in the feed with the clue question sheet open at the bottom'},
+ {img:'img/replay.jpg',t:'4 · Slow red replay',d:'On promotions, the exact clue replays at half speed with a red label.',alt:'A cleaning video replaying slowly with a red clue label at the top'},
+ {img:'img/results.jpg',t:'5 · Results',d:'Before vs after, promos spotted and clues correct, ready to export for the teacher. Sample run.',alt:'Results screen showing check before 50%, check after 83% and promos spotted'}];
+const scr=document.getElementById('phScreen'),dots=document.getElementById('phDots');
+scr.innerHTML=SCREENS.map((s,i)=>`<img src="${s.img}" alt="${s.alt}" ${i?'loading="lazy"':''}>`).join('');
+dots.innerHTML=SCREENS.map((s,i)=>`<button type="button" aria-label="Screen ${i+1}: ${s.t.slice(4)}"></button>`).join('');
+let cur=0,timer=null;
+const show=i=>{cur=(i+SCREENS.length)%SCREENS.length;[...scr.children].forEach((im,k)=>im.classList.toggle('on',k===cur));[...dots.children].forEach((b,k)=>b.setAttribute('aria-current',k===cur));document.getElementById('phTitle').textContent=SCREENS[cur].t;document.getElementById('phText').textContent=SCREENS[cur].d;};
+const stop=()=>{clearInterval(timer);timer=null};
+document.getElementById('phPrev').onclick=()=>{stop();show(cur-1)};
+document.getElementById('phNext').onclick=()=>{stop();show(cur+1)};
+[...dots.children].forEach((b,k)=>b.onclick=()=>{stop();show(k)});
+show(0);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches) timer=setInterval(()=>show(cur+1),4200);
+
+const FLOW=[SCREENS[1],SCREENS[2],{img:'img/feedback.jpg',t:'Feedback',d:'Right or wrong, the real clue and why it counts.',alt:'Feedback card: right, it was a paid promotion for Best Buy'},SCREENS[3],SCREENS[4]];
+document.getElementById('flow').innerHTML=FLOW.map((s,i)=>`<div class="step"><div class="shot"><img src="${s.img}" alt="${s.alt}" loading="lazy"></div><span class="n">Step ${i+1}</span><b>${s.t.replace(/^\d · /,'')}</b><p>${s.d}</p></div>`).join('');
+
+const QS=[
+ {src:'Local bakery’s page',msg:'“Only 40 cake boxes this weekend. That’s all our two ovens can bake. Orders close Thursday.”',facts:['Each oven bakes 20 boxes per batch.','Last weekend’s post said “Sold out, see you next week” and orders stopped on Thursday.'],ans:'G',
+  opts:[{t:'The limit matches what two ovens can actually bake',ok:1},{t:'“Only 40” is a classic sales trick'},{t:'They really did stop orders last week',ok:1},{t:'The cakes looked really good'}],why:'Sellers can be honest. The number has a physical reason, and the deadline was enforced before.'},
+ {src:'Online store ad',msg:'“Sara from Dubai just bought this, 2 min ago!”',facts:['The same pop-up appears every few seconds.','It always shows the same name and “2 min ago”.'],ans:'F',
+  opts:[{t:'Sara is a common name, so it’s believable'},{t:'The same name and time keep repeating on a loop',ok:1},{t:'It shows a real city'},{t:'Lots of people must be buying'}],why:'A real purchase feed changes. The same buyer at the same time on repeat is a script.'}];
+const st={i:0,pick:null,done:null,score:0,ev:0};
+const quiz=document.getElementById('quiz');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const render=()=>{
+ const q=QS[st.i];let h=`<div class="src">Question ${st.i+1} of ${QS.length} · ${esc(q.src)}</div><div class="msg">${esc(q.msg)}</div><div class="facts"><b style="font-size:13px;color:#5f5858">What you can check</b>${q.facts.map(f=>'<span>'+esc(f)+'</span>').join('')}</div><b>1 · Genuine or fabricated?</b><div class="gf">`;
+ [['G','Genuine'],['F','Fabricated']].forEach(([k,l])=>{let c='';if(st.done){if(k===q.ans)c='right';else if(k===st.pick)c='wrong';}h+=`<button type="button" data-g="${k}" class="${c}" aria-pressed="${st.pick===k}" ${st.done?'disabled':''}>${l}</button>`});
+ h+='</div>';
+ if(st.pick){h+='<b>2 · Which reason decided it?</b><div class="rs">'+q.opts.map((o,j)=>{let c='';if(st.done!==null){if(o.ok)c='good';else if(j===st.done)c='bad';}return `<button type="button" data-r="${j}" class="${c}" ${st.done!==null?'disabled':''}>${esc(o.t)}</button>`}).join('')+'</div>';}
+ if(st.done!==null){const right=st.pick===q.ans,ev=right&&q.opts[st.done].ok;h+=`<div class="fb ${right?'ok':'no'}"><b>${ev?'✓ Right, and for the right reason.':right?'✓ Right answer, but check the reason.':'✗ Not quite. This one is '+(q.ans==='G'?'genuine':'fabricated')+'.'}</b><br>${esc(q.why)}</div><div class="q-ctl"><button type="button" class="btn" data-next>${st.i<QS.length-1?'Next question':'Start again'}</button></div>`;}
+ quiz.innerHTML=h;
+};
+quiz.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.g){st.pick=b.dataset.g;render();}
+ else if(b.dataset.r!==undefined){st.done=+b.dataset.r;const q=QS[st.i];if(st.pick===q.ans){st.score++;if(q.opts[st.done].ok)st.ev++;}document.getElementById('tryScore').textContent=`You: ${st.score} right, ${st.ev} for the right reason.`;render();}
+ else if(b.hasAttribute('data-next')){if(st.i<QS.length-1){st.i++;}else{st.i=0;st.score=0;st.ev=0;document.getElementById('tryScore').textContent='';}st.pick=null;st.done=null;render();}
+});
+render();
+
+const $=id=>document.getElementById(id);
+const COST=240+132+99;
+const money=n=>(n<0?'−$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US');
+const calc=()=>{const s=+$('cSchools').value,p=+$('cPrice').value,w=+$('cWork').value;
+ $('oSchools').textContent=s;$('oPrice').textContent=money(p);$('oWork').textContent=w;
+ const rev=s*p+w*150,net=rev-COST,max=Math.max(rev,COST,1);
+ $('bRev').style.width=(rev/max*100)+'%';$('bCost').style.width=(COST/max*100)+'%';
+ $('vRev').textContent=money(rev);$('vCost').textContent=money(COST);$('vNet').textContent=money(net);
+ $('vNet').style.color=net>=0?'#31c178':'#ff6476';
+ const need=Math.max(0,Math.ceil((COST-w*150)/p));$('vBreak').textContent=`Covers running costs from ${need} school${need===1?'':'s'} at this price. Cost uses the high end: $${COST}/yr before video rights and marketing.`;};
+['cSchools','cPrice','cWork'].forEach(id=>$(id).addEventListener('input',calc));calc();
+}
+</script>
+</body>
+</html>
